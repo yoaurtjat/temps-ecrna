@@ -8,6 +8,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ecran-android
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -17,11 +20,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
+          build-root-directory: ecran-android
       - run: gradle assembleDebug --no-daemon
       - run: cp app/build/outputs/apk/debug/app-debug.apk Ecran.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: Écran
-          files: Ecran.apk
+          files: ecran-android/Ecran.apk
           make_latest: true
